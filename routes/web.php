@@ -1,18 +1,19 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+use App\Http\Controllers\ExercicioController;
 
 Route::get('/paginainicial', function () {
     return view('welcome');
 });
 
-Route:: get('/exercicio', function() {
-    return view('exercicio');
-});
+Route:: get('/exercicio',[ExercicioController::class, 'exibirFormulario']);
 
-Route:: post('resposta', function (Request $request) {
-    $valor1 = $_POST['valor1'];
-    $valor2 = $_POST['valor2'];
-    $soma = $valor1 + $valor2;
-    return ("A soma é: $soma");
-});
+Route:: post('/resposta', [ExercicioController::class, 'calcularSoma']);
+
+//Rota para abrir o formulario do exercicio 2
+Route::get('exercicio2' , );
+
+//Rota para receber os dados do formulario de exercicio 2
+Route::post('/resposta2' , [ExercicioController::class, 'calcularSub']);
